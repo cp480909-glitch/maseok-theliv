@@ -1,0 +1,137 @@
+/* 마석역 더리브 센트럴 — 하위 페이지 공통 (index.html 디자인 토큰 재사용) */
+body{padding-top:calc(98px + env(safe-area-inset-top))}
+
+/* ── 상단 내비게이션 ── */
+.gnav{
+  position:fixed;top:calc(52px + env(safe-area-inset-top));left:0;right:0;z-index:59;
+  background:rgba(8,16,29,.96);
+  backdrop-filter:saturate(140%) blur(12px);
+  -webkit-backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--hair);
+}
+.gnav-in{
+  max-width:600px;margin:0 auto;padding:0 8px;
+  display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;
+}
+.gnav-in::-webkit-scrollbar{display:none}
+.gnav a{
+  flex:none;padding:10px 11px 9px;white-space:nowrap;
+  font-size:12.5px;font-weight:600;letter-spacing:-0.01em;
+  color:var(--on-navy-2);border-bottom:2px solid transparent;
+}
+.gnav a.on{color:#F7EBD2;border-bottom-color:var(--gold-bright)}
+.gnav a:first-child{padding-left:8px}
+
+/* ── 페이지 히어로 ── */
+.phero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 82% 0%, rgba(200,164,100,.18) 0%, rgba(200,164,100,0) 58%),
+    linear-gradient(178deg,#0C1A2C 0%, #122337 58%, #0B1728 100%);
+  color:var(--on-navy);
+  padding:32px 0 30px;
+  border-bottom:1px solid var(--hair);
+}
+.phero::before{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid var(--hair)}
+.phero-in{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:0 20px}
+.crumb{
+  margin:0 0 10px;font-family:'Barlow Condensed',Pretendard,sans-serif;
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright);font-weight:600;
+}
+.phero h1{
+  margin:0;font-family:Hahmlet,serif;font-weight:600;
+  font-size:clamp(25px,7vw,32px);line-height:1.32;letter-spacing:-0.03em;color:#F7EBD2;
+}
+.phero p{margin:12px 0 0;font-size:13px;line-height:1.72;color:var(--on-navy-2)}
+.phero p b{color:var(--on-navy);font-weight:600}
+.kpis{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.kpis span{
+  font-size:11px;font-weight:600;letter-spacing:.02em;
+  padding:5px 10px;border:1px solid rgba(200,164,100,.42);border-radius:999px;color:var(--gold-pale);
+  background:rgba(200,164,100,.09);
+}
+
+/* ── 타임라인 ── */
+.tl{list-style:none;margin:20px 0 0;padding:0 0 0 16px;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{
+  content:"";position:absolute;left:-21px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px rgba(200,164,100,.16);
+}
+.tl b{display:block;font-family:Hahmlet,serif;font-weight:600;font-size:14.5px;letter-spacing:-0.02em}
+.tl em{font-style:normal;color:var(--gold);font-family:'Bodoni Moda',serif;font-size:12.5px;letter-spacing:.04em;display:block;margin-bottom:2px}
+.tl span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.6}
+
+/* ── 항목 목록 ── */
+.ilist{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px}
+.ilist li{
+  display:flex;gap:12px;align-items:flex-start;padding:14px 15px;
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;
+}
+.ilist .ic{
+  flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.ilist .ic svg{width:13px;height:13px}
+.ilist b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+.ilist span{display:block;font-size:12px;color:var(--ink-2);margin-top:3px;line-height:1.6}
+
+/* ── 강조 카드 3개 ── */
+.hl3{display:grid;gap:9px;margin-top:20px}
+.hlcard{
+  border:1px solid var(--line);background:var(--surface);border-radius:2px;
+  padding:15px 16px;display:flex;align-items:baseline;gap:12px;
+}
+.hlcard .n{font-family:'Bodoni Moda',serif;font-size:22px;color:var(--gold);letter-spacing:.02em;flex:none;min-width:56px}
+.hlcard .t{min-width:0}
+.hlcard b{display:block;font-family:Hahmlet,serif;font-size:14.5px;font-weight:600;letter-spacing:-0.02em}
+.hlcard span{display:block;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.55}
+
+/* ── 링크 행 ── */
+.pagenav{display:grid;gap:8px;margin-top:24px}
+.pagenav a{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:14px 15px;border:1px solid var(--line);background:var(--surface);border-radius:2px;
+  font-size:13px;font-weight:600;
+}
+.pagenav a small{
+  font-family:'Barlow Condensed',Pretendard,sans-serif;font-weight:600;
+  font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;
+}
+
+/* ── CTA ── */
+.cta{
+  margin-top:54px;border-top:1px solid var(--hair);
+  background:
+    radial-gradient(100% 70% at 88% 0%, rgba(200,164,100,.16), rgba(200,164,100,0) 60%),
+    linear-gradient(180deg,#0C1A2C,#0A1626);
+  color:var(--on-navy);padding:40px 0 42px;
+}
+.cta .eyebrow{color:var(--gold-bright)}
+.cta h2{color:#F6EFE0;font-family:Hahmlet,serif;font-weight:600;font-size:clamp(20px,5.2vw,24px);letter-spacing:-0.03em;margin:0}
+.cta p{margin:10px 0 0;font-size:13px;color:var(--on-navy-2);line-height:1.7}
+.cta .num{
+  display:block;margin:14px 0 0;font-family:'Bodoni Moda',Pretendard,serif;
+  font-size:23px;letter-spacing:.02em;color:#F2DFBB;
+}
+.cta .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+
+/* ── 평면도 선택 ── */
+.chips button[hidden]{display:none}
+
+.typecard{margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:14px}
+.typecard .name{display:flex;align-items:baseline;gap:8px}
+.typecard .name b{font-family:Hahmlet,serif;font-size:18px;letter-spacing:-0.01em}
+.typecard .name span{font-size:11px;color:var(--ink-2)}
+.typecard dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px}
+.typecard dt{color:var(--ink-2);font-size:12px}
+.typecard dd{margin:0;font-family:'Bodoni Moda',Pretendard,serif}
+
+@media (min-width:720px){
+  html[data-wide] .gnav-in{max-width:880px}
+  html[data-wide] .phero-in{max-width:880px}
+  html[data-wide] .hl3{grid-template-columns:repeat(3,1fr)}
+  html[data-wide] .cta .num{font-size:26px}
+  html[data-wide] .phero{padding:44px 0 40px}
+}

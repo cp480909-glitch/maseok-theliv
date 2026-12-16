@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://cp480909-glitch.github.io/maseok-theliv/sitemap.xml
