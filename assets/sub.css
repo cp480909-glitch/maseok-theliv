@@ -1,5 +1,5 @@
 /* 마석역 더리브 센트럴 — 하위 페이지 공통 (index.html 디자인 토큰 재사용) */
-body{padding-top:calc(98px + env(safe-area-inset-top))}
+body{padding-top:calc(95px + env(safe-area-inset-top))}
 
 /* ── 상단 내비게이션 ── */
 .gnav{
