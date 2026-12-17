@@ -446,12 +446,41 @@ input[type=date]{color-scheme:dark}
 .foot ul{list-style:none;margin:0;padding:0;font-size:10.5px;color:var(--ink-2);line-height:1.85}
 .foot li{padding-left:9px;text-indent:-9px}
 .foot .copy{margin:16px 0 0;font-size:10px;color:var(--ink-2);opacity:.72;letter-spacing:.02em}
-.foot .legal{
-  margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;
+.foot .legal-toggle{
+  margin:16px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;opacity:.62;
 }
-.foot .legal p{margin:0;font-size:13px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
-.foot .legal p+p{margin-top:4px}
-.foot .legal .lt{color:var(--ink);font-weight:600;margin-bottom:5px}
+.foot .legal-toggle>summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 14px;font-size:11.5px;font-weight:600;letter-spacing:.04em;line-height:1.5;
+  color:var(--ink-2);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:color .2s ease,background-color .2s ease;
+}
+.foot .legal-toggle>summary::-webkit-details-marker{display:none}
+.foot .legal-toggle>summary::marker{content:""}
+.foot .legal-toggle>summary:hover,.foot .legal-toggle>summary:focus-visible{color:var(--ink)}
+.foot .legal-toggle>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.foot .legal-toggle .lt-chev{
+  font-size:9px;line-height:1;color:var(--gold);flex:none;display:inline-block;
+  transition:transform .25s ease;
+}
+.foot .legal-toggle[open] .lt-chev{transform:rotate(180deg)}
+.foot .legal-toggle .legal{
+  margin:0;padding:12px 14px 14px;border:0;border-top:1px solid var(--line-2);border-radius:0;
+  animation:legalIn .28s ease both;
+}
+.foot .legal-toggle .legal p{margin:0;font-size:11.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.foot .legal-toggle .legal p+p{margin-top:4px}
+.foot .legal-toggle .legal .lt{color:var(--ink);font-weight:600;margin-bottom:5px}
+@keyframes legalIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@supports (interpolate-size:allow-keywords){
+  .foot .legal-toggle{interpolate-size:allow-keywords}
+  .foot .legal-toggle::details-content{height:0;overflow:hidden;transition:height .28s ease,content-visibility .28s allow-discrete}
+  .foot .legal-toggle[open]::details-content{height:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .foot .legal-toggle .legal{animation:none}
+  .foot .legal-toggle .lt-chev,.foot .legal-toggle::details-content{transition:none}
+}
 
 /* ── 하단 고정 바 ── */
 .bottombar{
