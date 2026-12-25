@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1A2C">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<title>블로그 10일차 사진 다운로드 | 마석역 더리브 센트럴</title>
+<style>
+  :root {
+    --navy: #0C1A2C;
+    --navy-2: #17304C;
+    --gold: #C9A24B;
+    --gold-soft: #FFF6DC;
+    --gold-line: #E7C879;
+    --bg: #F3F5F8;
+    --card: #FFFFFF;
+    --ink: #172230;
+    --ink2: #556474;
+    --line: #E1E7EE;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 0 14px 48px; }
+  header.top {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 26px 20px 24px;
+  }
+  header.top .in { max-width: 592px; margin: 0 auto; }
+  header.top .eyebrow {
+    margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; font-weight: 700;
+    color: var(--gold);
+  }
+  header.top h1 { margin: 0; font-size: 25px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; }
+  header.top p.sub { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #D3DCE8; }
+  header.top p.sub b { color: #fff; }
+
+  .notice {
+    margin: 16px 0 18px;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold-line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    font-weight: 700;
+    color: #3D2E05;
+  }
+  .notice .em { color: #A4640A; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(12, 26, 44, .07);
+    margin-bottom: 20px;
+  }
+  .card-head {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px 16px 12px;
+  }
+  .num {
+    flex: 0 0 auto;
+    background: var(--navy); color: #fff;
+    font-size: 14px; font-weight: 800; letter-spacing: .02em;
+    padding: 6px 11px; border-radius: 999px; margin-top: 2px; white-space: nowrap;
+  }
+  .card-head h2 { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; }
+  .where { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+  .preview { display: block; background: #EEF1F5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .preview img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 630; object-fit: cover; }
+  .card-body { padding: 14px 16px 16px; }
+  .meta { margin: 0 0 10px; font-size: 13.5px; color: var(--ink2); text-align: center; letter-spacing: .01em; }
+  .save {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 58px;
+    background: var(--navy); color: #fff; text-decoration: none;
+    font-size: 20px; font-weight: 800; letter-spacing: .02em;
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .save svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  .save:active { background: #000; transform: scale(.99); }
+  .hint { margin: 9px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink2); text-align: center; }
+
+  .all-save {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 58px;
+    background: var(--gold); color: var(--navy); border: 0;
+    font-family: inherit; font-size: 19px; font-weight: 800; letter-spacing: .01em;
+    border-radius: 14px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    margin: 6px 0 8px;
+  }
+  .all-save:active { filter: brightness(.94); transform: scale(.99); }
+  .all-save:disabled { opacity: .6; }
+  .all-note { margin: 0 0 22px; font-size: 13.5px; line-height: 1.55; color: var(--ink2); text-align: center; }
+
+  .copybox {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(12, 26, 44, .05);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .copybox > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 16px;
+    font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copybox > summary::-webkit-details-marker { display: none; }
+  .copybox > summary .chev { flex: 0 0 auto; width: 22px; height: 22px; transition: transform .15s ease; color: var(--ink2); }
+  .copybox[open] > summary .chev { transform: rotate(180deg); }
+  .copybox > summary .sum-sub { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink2); margin-top: 2px; }
+  .copy-inner { border-top: 1px solid var(--line); padding: 4px 16px 18px; }
+  .block { margin-top: 16px; }
+  .block-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .block-head b { font-size: 16px; }
+  .copy-btn {
+    flex: 0 0 auto; min-height: 42px; padding: 0 16px;
+    background: #EEF2F7; color: var(--navy); border: 1px solid var(--line);
+    border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copy-btn:active { background: #DCE4EE; }
+  .copy-btn.done { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .block pre {
+    margin: 0; padding: 13px 14px;
+    background: #F6F8FB; border: 1px solid var(--line); border-radius: 12px;
+    font-family: inherit; font-size: 15.5px; line-height: 1.7; color: var(--ink);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  footer { text-align: center; font-size: 13px; color: #8592A1; line-height: 1.6; padding-top: 6px; }
+  footer .dot { margin: 0 6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="eyebrow">BLOG DAY 10 · PHOTO DOWNLOAD</p>
+    <h1>블로그 10일차 사진 4장<br>바로 저장하기</h1>
+    <p class="sub">카드의 <b>「저장하기」 버튼을 한 번</b> 누르면 원본 JPG가 폰에 저장됩니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice">💡 저장 버튼이 안 되면 <span class="em">사진을 길게 눌러 ‘이미지 다운로드’</span> 하세요!</p>
+
+  <article class="card" id="photo1">
+    <div class="card-head">
+      <span class="num">사진 1</span>
+      <div>
+        <h2>사진 1 (대표) · 노을 투시도</h2>
+        <p class="where">대표 이미지 · 도입부 아래 / 1) 소제목 바로 위</p>
+      </div>
+    </div>
+    <a class="preview" href="day10-1.jpg" aria-label="사진 1 (대표) · 노을 투시도 원본 사진 열기">
+      <img src="day10-1.jpg" width="1400" height="630" alt="사진 1 (대표) · 노을 투시도" loading="eager" decoding="async">
+    </a>
+    <div class="card-body">
+      <p class="meta">day10-1.jpg · 1400×630 (20:9) · 표준 JPG</p>
+      <a class="save" href="day10-1.jpg" download="maseok-day10-1.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        저장하기
+      </a>
+      <p class="hint">버튼이 안 되면 사진을 길게 눌러 ‘이미지 다운로드’</p>
+    </div>
+  </article>
+  <article class="card" id="photo2">
+    <div class="card-head">
+      <span class="num">사진 2</span>
+      <div>
+        <h2>사진 2 · 1단지 동호수</h2>
+        <p class="where">1) 절 마지막 문단 아래 / 2) 소제목 바로 위</p>
+      </div>
+    </div>
+    <a class="preview" href="day10-2.jpg" aria-label="사진 2 · 1단지 동호수 원본 사진 열기">
+      <img src="day10-2.jpg" width="1400" height="630" alt="사진 2 · 1단지 동호수" loading="lazy" decoding="async">
+    </a>
+    <div class="card-body">
+      <p class="meta">day10-2.jpg · 1400×630 (20:9) · 표준 JPG</p>
+      <a class="save" href="day10-2.jpg" download="maseok-day10-2.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        저장하기
+      </a>
+      <p class="hint">버튼이 안 되면 사진을 길게 눌러 ‘이미지 다운로드’</p>
+    </div>
+  </article>
+  <article class="card" id="photo3">
+    <div class="card-head">
+      <span class="num">사진 3</span>
+      <div>
+        <h2>사진 3 · 복층 개방감</h2>
+        <p class="where">2) 절 마지막 문단 아래 / 3) 소제목 바로 위</p>
+      </div>
+    </div>
+    <a class="preview" href="day10-3.jpg" aria-label="사진 3 · 복층 개방감 원본 사진 열기">
+      <img src="day10-3.jpg" width="1400" height="630" alt="사진 3 · 복층 개방감" loading="lazy" decoding="async">
+    </a>
+    <div class="card-body">
+      <p class="meta">day10-3.jpg · 1400×630 (20:9) · 표준 JPG</p>
+      <a class="save" href="day10-3.jpg" download="maseok-day10-3.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        저장하기
+      </a>
+      <p class="hint">버튼이 안 되면 사진을 길게 눌러 ‘이미지 다운로드’</p>
+    </div>
+  </article>
+  <article class="card" id="photo4">
+    <div class="card-head">
+      <span class="num">사진 4</span>
+      <div>
+        <h2>사진 4 · 84A1 평면도 (확장형)</h2>
+        <p class="where">3) 절 마지막 문단 아래 / 마무리 문단 바로 위</p>
+      </div>
+    </div>
+    <a class="preview" href="day10-4.jpg" aria-label="사진 4 · 84A1 평면도 (확장형) 원본 사진 열기">
+      <img src="day10-4.jpg" width="1400" height="630" alt="사진 4 · 84A1 평면도 (확장형)" loading="lazy" decoding="async">
+    </a>
+    <div class="card-body">
+      <p class="meta">day10-4.jpg · 1400×630 (20:9) · 표준 JPG</p>
+      <a class="save" href="day10-4.jpg" download="maseok-day10-4.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        저장하기
+      </a>
+      <p class="hint">버튼이 안 되면 사진을 길게 눌러 ‘이미지 다운로드’</p>
+    </div>
+  </article>
+
+  <button class="all-save" type="button" id="saveAll">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    모두 저장 (4장 차례대로)
+  </button>
+  <p class="all-note">‘여러 파일 다운로드 허용’ 창이 뜨면 <b>허용</b>을 눌러 주세요.<br>한 장씩 저장하려면 위 카드의 <b>저장하기</b> 버튼을 쓰세요.</p>
+
+  <details class="copybox">
+    <summary>
+      <span>블로그 10일차 제목·본문·태그 복사용<small class="sum-sub">펼쳐서 복사 버튼을 누르세요</small></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="copy-inner">
+      <div class="block">
+        <div class="block-head"><b>제목</b><button class="copy-btn" type="button" data-copy="txt-title">복사</button></div>
+        <pre id="txt-title">남양주 3호선 연장 추가검토 반영, GTX-B 마석역 더리브 센트럴 1·2단지 배치와 84㎡ 평면 정리</pre>
+      </div>
+      <div class="block">
+        <div class="block-head"><b>본문</b><button class="copy-btn" type="button" data-copy="txt-body">복사</button></div>
+        <pre id="txt-body">어제(12월 24일) 남양주 주민분들께 반가운 소식이 하나 더 전해졌습니다. 국토교통부 대도시권광역교통위원회가 의결한 제5차 대도시권 광역교통시행계획(2026~2030)에 GTX-D·E·F, 6호선·8호선 연장 등 광역철도 5개 노선 신규 반영에 이어, 송파하남선(지하철 3호선) 남양주 연장이 추가검토사업으로 함께 이름을 올렸다는 보도입니다. 최종 고시는 12월 29일로 예정되어 있습니다.
+
+물론 추가검토사업은 실제 착공까지 예비타당성 조사 등 여러 절차가 남아 있어 당장 개통되는 것처럼 보기는 어렵습니다. 다만 GTX-B 마석역(2031년 개통 목표·추진 중)을 중심으로 남양주 동부권 교통망 확충 논의가 이어지고 있다는 흐름 자체는 실거주 관점에서 눈여겨볼 만한 대목입니다. 오늘은 마석역 더리브 센트럴의 1·2단지 배치와 수요가 꾸준한 84㎡ 평면 포인트를 사진과 함께 정리해 보겠습니다.
+
+1) 총 1,414세대, 1단지·2단지 동호수 배치 흐름
+
+마석역 더리브 센트럴은 총 1,414세대 규모로 1단지 983세대(10개동), 2단지 431세대(7개동)로 나뉘어 조성됩니다. 대단지인 만큼 단지 안팎으로 조경과 커뮤니티 공간이 넉넉하게 들어설 계획이고, 동 간 거리와 일조 방향을 고려해 배치되었습니다.
+
+1단지 동호수 배치도를 보면 주출입구와 중심 동선이 깔끔하게 이어지고, 전용 59㎡부터 65㎡·74㎡·84㎡까지 다양한 평형이 고르게 구성되어 가족 수나 예산에 따라 고를 수 있는 폭이 넓은 편입니다. 마석역 도보 5분 생활권이라는 입지 장점과 맞물려 출퇴근과 통학을 모두 챙기려는 실수요자분들의 문의가 이어지고 있습니다.
+
+2) 개방감이 남다른 복층 구조, 실제 홍보관에서 느껴지는 차이
+
+도면으로만 보면 감이 잘 안 오는 공간이 바로 복층형 구조입니다. 마석역 더리브 센트럴에는 84㎡ 복층형이 242세대 계획되어 있어, 위층에서 아래 거실을 내려다보았을 때 시야가 트이는 개방감이 일반 단층 아파트와 분명하게 다릅니다.
+
+아이들이 있는 가정이라면 아래층은 가족 공용 거실·주방으로, 위층은 서재나 아이들 놀이방·취미 공간으로 나눠 쓸 수 있다는 점이 큰 매력입니다. 사진으로 보는 것보다 직접 홍보관에 들러 층고와 채광, 계단 동선을 확인해 보시는 편이 훨씬 판단이 빠릅니다.
+
+3) 국민평형 84A1 구조와 조건 꼼꼼히 따져 보기
+
+가장 많은 분이 기준점으로 삼는 전용 84A1 평면은 거실과 주방, 방 배치가 균형 잡힌 구조로 3~4인 가구가 오래 거주하기에 무리가 없는 동선입니다. 발코니 확장비가 무상으로 적용되는 조건도 초기 부담을 낮추는 데 도움이 됩니다.
+
+현재 계약금 3천만 원 조건과 함께 일반분양 대비 1억 원 이상 낮은 조건으로 안내되고 있으며, 실제 금액은 평형과 계약 조건에 따라 차이가 있을 수 있습니다. 또 2026년 7월 착공(착공계 제출 4월·착공식 7월 4일)이 이뤄졌고 HUG 조합주택시공보증서(시공 SGC이앤씨, 1단지 702억 6,900만 원·2단지 446억 2,830만 원)가 발급된 만큼 현장 진행 상황과 서류를 직접 확인해 보시는 것이 좋습니다.
+
+단지 배치와 평면, 착공 현장 자료를 미리 살펴보고 싶으신 분은 아래 안내 페이지에서도 한눈에 확인하실 수 있습니다.
+https://cp480909-glitch.github.io/maseok-theliv/
+
+사업은 마석우리지역주택조합·마석우리2지역주택조합(주사무소: 경기도 남양주시 화도읍 마석중앙로 120, 4층 12호 / 사업지: 경기도 남양주시 화도읍 마석우리 160번지 일원)이 추진 중이며, 2026년 4월 23일 조합원 모집 신고가 수리되었고 주택건설대지 사용권원·소유권 확보 비율은 100%입니다.
+
+내 집 마련 상담이나 홍보관 방문 예약(계약일 기준 서울·경기·인천 6개월 이상 거주 세대주, 무주택 또는 전용 85㎡ 이하 1주택 세대주 대상)이 필요하신 분은 010-2793-0071 로 편하게 문의해 주세요.
+
+※ 마석우리·마석우리2지역주택조합 조합원 모집 광고입니다.</pre>
+      </div>
+      <div class="block">
+        <div class="block-head"><b>태그</b><button class="copy-btn" type="button" data-copy="txt-tags">복사</button></div>
+        <pre id="txt-tags">#마석역더리브센트럴 #남양주3호선연장 #GTXB마석역 #화도읍아파트 #남양주신축아파트 #마석역아파트 #84제곱미터 #마석역복층아파트 #마석역더리브착공 #남양주내집마련</pre>
+      </div>
+    </div>
+  </details>
+
+  <footer>마석역 더리브 센트럴 · 블로그 10일차 작업용 페이지<span class="dot">·</span>검색 노출 없음</footer>
+</main>
+
+<script>
+(function () {
+  var saveAll = document.getElementById('saveAll');
+  saveAll.addEventListener('click', function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('a.save'));
+    saveAll.disabled = true;
+    var i = 0;
+    function next() {
+      if (i >= links.length) {
+        saveAll.textContent = '4장 저장을 시작했습니다 ✓';
+        setTimeout(function () {
+          saveAll.disabled = false;
+          saveAll.textContent = '모두 저장 (4장 차례대로)';
+        }, 2500);
+        return;
+      }
+      links[i].click();
+      i++;
+      setTimeout(next, 900);
+    }
+    next();
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el ? el.textContent : '';
+      function done(ok) {
+        btn.textContent = ok ? '복사됨 ✓' : '길게 눌러 복사';
+        btn.classList.toggle('done', ok);
+        if (ok) {
+          setTimeout(function () {
+            btn.textContent = '복사';
+            btn.classList.remove('done');
+          }, 1600);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
