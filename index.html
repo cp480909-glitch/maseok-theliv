@@ -189,6 +189,7 @@ img{border:0}
   display:grid;grid-template-columns:1.3fr .8fr;gap:8px;margin:20px 0 26px;
 }
 .hero-ctao .btn{font-size:13px;padding:0 8px;letter-spacing:-0.02em;white-space:nowrap}
+.hero-ctao .btn-kakao{grid-column:1 / -1;min-height:44px;font-size:13.5px;letter-spacing:0;padding:0 10px}
 .hero-price{
   margin:14px 0 0;font-family:Hahmlet,serif;font-weight:600;
   font-size:clamp(15.5px,4.3vw,18.5px);line-height:1.45;letter-spacing:-0.02em;color:#F7EBD2;
@@ -210,6 +211,11 @@ img{border:0}
 .btn-ghost{background:transparent;color:var(--on-navy);border-color:rgba(242,236,224,.34)}
 .btn-ghost-dark{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-navy{background:var(--navy);color:#F6EFE0;border-color:var(--navy)}
+.btn-kakao{
+  background:#FEE500;color:#191919;border-color:#F2D900;
+  box-shadow:0 6px 18px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-kakao:active{background:#F1D900}
 .btn svg{width:15px;height:15px;flex:none}
 .skyline{display:block;width:100%;height:clamp(88px,20vw,150px);color:var(--gold-bright);opacity:.42}
 
@@ -540,8 +546,9 @@ input[type=date]{color-scheme:dark}
   border-top:1px solid var(--hair);
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
 }
-.bottombar-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bottombar .btn{min-height:48px;font-size:13.5px}
+.bottombar-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bottombar .btn{min-height:48px;font-size:13.5px;padding:0 6px;letter-spacing:-0.02em;white-space:nowrap}
+@media (max-width:360px){.bottombar .btn{font-size:12.5px;padding:0 4px}}
 .bottombar .callnum{
   display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;gap:1px;
 }
@@ -706,6 +713,8 @@ input[type=date]{color-scheme:dark}
   html[data-wide] .bottombar-in{max-width:880px}
   html[data-wide] .hero{padding-top:56px}
   html[data-wide] .hero h1{font-size:56px}
+  html[data-wide] .hero-ctao{grid-template-columns:1.3fr .8fr .85fr}
+  html[data-wide] .hero-ctao .btn-kakao{grid-column:auto;font-size:13px;letter-spacing:-0.02em}
   html[data-wide] .hero::before{inset:18px}
   html[data-wide] .skyline{height:150px}
   html[data-wide] .grid2{grid-template-columns:1fr 1fr}
@@ -817,6 +826,7 @@ input[type=date]{color-scheme:dark}
     <div class="hero-ctao">
       <a class="btn btn-gold" href="sms:010-2793-0071?body=%EB%A7%88%EC%84%9D%EC%97%AD%20%EB%8D%94%EB%A6%AC%EB%B8%8C%20%EC%84%BC%ED%8A%B8%EB%9F%B4%20%EC%9E%94%EC%97%AC%EC%84%B8%EB%8C%80%EC%99%80%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EA%B4%80%EC%8B%AC%20%ED%8F%89%ED%98%95%3A%20">📩 잔여세대·조건 문자 문의</a>
       <a class="btn btn-ghost" href="tel:010-2793-0071">📞 전화 상담</a>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_mxiTkX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 마석역 더리브 센트럴로 1:1 상담하기">💬 카톡 상담</a>
     </div>
   </div>
 
@@ -1428,7 +1438,8 @@ input[type=date]{color-scheme:dark}
       <p class="formfoot">버튼을 누르면 문자 앱에 문의 문구가 입력된 상태로 열립니다. 전송만 눌러 주세요.</p>
 
       <a class="btn btn-gold" href="tel:010-2793-0071" style="width:100%;min-height:52px;font-size:15px;margin-top:14px">📞 전화 상담 010-2793-0071</a>
-      <p class="formfoot">문자·전화 모두 대표 상담 010-2793-0071로 연결됩니다.</p>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_mxiTkX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 마석역 더리브 센트럴로 1:1 상담하기" style="width:100%;min-height:52px;font-size:15px;margin-top:8px">💬 카톡 상담</a>
+      <p class="formfoot">문자·전화는 대표 상담 010-2793-0071로, 카카오톡은 채널 '마석역 더리브 센트럴' 1:1 채팅으로 연결됩니다.</p>
     </div>
   </div>
 </section>
@@ -1477,6 +1488,7 @@ input[type=date]{color-scheme:dark}
 <div class="bottombar">
   <div class="bottombar-in">
     <a class="btn btn-gold" href="sms:010-2793-0071?body=%EB%A7%88%EC%84%9D%EC%97%AD%20%EB%8D%94%EB%A6%AC%EB%B8%8C%20%EC%84%BC%ED%8A%B8%EB%9F%B4%20%EC%9E%94%EC%97%AC%EC%84%B8%EB%8C%80%EC%99%80%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EA%B4%80%EC%8B%AC%20%ED%8F%89%ED%98%95%3A%20">📩 문자 문의</a>
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_mxiTkX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 마석역 더리브 센트럴로 1:1 상담하기">💬 카톡 상담</a>
     <a class="btn btn-ghost" href="tel:010-2793-0071">📞 전화 상담</a>
   </div>
 </div>

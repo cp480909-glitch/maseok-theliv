@@ -156,6 +156,7 @@ img{border:0}
   display:grid;grid-template-columns:1.3fr .8fr;gap:8px;margin:20px 0 26px;
 }
 .hero-ctao .btn{font-size:13px;padding:0 8px;letter-spacing:-0.02em;white-space:nowrap}
+.hero-ctao .btn-kakao{grid-column:1 / -1;min-height:44px;font-size:13.5px;letter-spacing:0;padding:0 10px}
 .hero-price{
   margin:14px 0 0;font-family:Hahmlet,serif;font-weight:600;
   font-size:clamp(15.5px,4.3vw,18.5px);line-height:1.45;letter-spacing:-0.02em;color:#F7EBD2;
@@ -177,6 +178,11 @@ img{border:0}
 .btn-ghost{background:transparent;color:var(--on-navy);border-color:rgba(242,236,224,.34)}
 .btn-ghost-dark{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-navy{background:var(--navy);color:#F6EFE0;border-color:var(--navy)}
+.btn-kakao{
+  background:#FEE500;color:#191919;border-color:#F2D900;
+  box-shadow:0 6px 18px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-kakao:active{background:#F1D900}
 .btn svg{width:15px;height:15px;flex:none}
 .skyline{display:block;width:100%;height:clamp(88px,20vw,150px);color:var(--gold-bright);opacity:.42}
 
@@ -507,8 +513,9 @@ input[type=date]{color-scheme:dark}
   border-top:1px solid var(--hair);
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
 }
-.bottombar-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bottombar .btn{min-height:48px;font-size:13.5px}
+.bottombar-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bottombar .btn{min-height:48px;font-size:13.5px;padding:0 6px;letter-spacing:-0.02em;white-space:nowrap}
+@media (max-width:360px){.bottombar .btn{font-size:12.5px;padding:0 4px}}
 .bottombar .callnum{
   display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;gap:1px;
 }
@@ -673,6 +680,8 @@ input[type=date]{color-scheme:dark}
   html[data-wide] .bottombar-in{max-width:880px}
   html[data-wide] .hero{padding-top:56px}
   html[data-wide] .hero h1{font-size:56px}
+  html[data-wide] .hero-ctao{grid-template-columns:1.3fr .8fr .85fr}
+  html[data-wide] .hero-ctao .btn-kakao{grid-column:auto;font-size:13px;letter-spacing:-0.02em}
   html[data-wide] .hero::before{inset:18px}
   html[data-wide] .skyline{height:150px}
   html[data-wide] .grid2{grid-template-columns:1fr 1fr}
