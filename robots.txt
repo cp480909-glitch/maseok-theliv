@@ -7,4 +7,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://cp480909-glitch.github.io/maseok-theliv/sitemap.xml
+Sitemap: https://maseoktheliv.kr/sitemap.xml
