@@ -758,6 +758,41 @@ input[type=date]{color-scheme:dark}
   html[data-wide] .gnav-in{max-width:880px}
   html[data-wide] .jump{grid-template-columns:repeat(4,1fr)}
 }
+
+/* ── 자주 묻는 질문 (FAQ) ── */
+.faq{margin-top:22px;display:grid;gap:8px}
+.faq details{
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;overflow:hidden;
+}
+.faq details>summary{
+  list-style:none;display:flex;align-items:flex-start;gap:10px;
+  padding:14px 14px 13px;cursor:pointer;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.faq details>summary::-webkit-details-marker{display:none}
+.faq details>summary::marker{content:""}
+.faq details>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.faq .faq-q{
+  flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold);
+  font-family:'Bodoni Moda',serif;font-size:11.5px;font-weight:600;line-height:18px;text-align:center;
+}
+.faq .faq-qt{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.55;color:var(--ink);letter-spacing:-0.01em}
+.faq .faq-chev{flex:none;font-size:9px;line-height:1;color:var(--gold);margin-top:5px;transition:transform .25s ease}
+.faq details[open] .faq-chev{transform:rotate(180deg)}
+.faq .faq-a{padding:0 14px 14px 44px;animation:faqIn .24s ease both}
+.faq .faq-a p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.faq .faq-a a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+@keyframes faqIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@supports (interpolate-size:allow-keywords){
+  .faq details{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:hidden;transition:height .26s ease,content-visibility .26s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq .faq-a{animation:none}
+  .faq .faq-chev,.faq details::details-content{transition:none}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -767,6 +802,25 @@ input[type=date]{color-scheme:dark}
     {"@type":"ListItem","position":1,"name":"마석역 더리브 센트럴","item":"https://maseoktheliv.kr/"}
   ]}
 ]}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://maseoktheliv.kr/#faq",
+  "url": "https://maseoktheliv.kr/#faq",
+  "mainEntity": [
+    {"@type":"Question","name":"마석역 더리브 센트럴은 어디에 있나요?","acceptedAnswer":{"@type":"Answer","text":"경기도 남양주시 화도읍 마석우리 160번지 일원(1단지)·36-2번지 일원(2단지)에 조성되는 지역주택조합 아파트입니다. 주사무소는 경기도 남양주시 화도읍 마석중앙로 120, 4층 12호입니다."}},
+    {"@type":"Question","name":"규모는 몇 세대인가요?","acceptedAnswer":{"@type":"Answer","text":"총 1,414세대입니다. 1단지 983세대(10개동), 2단지 431세대(7개동)이며, 2단지에 84㎡ 복층형 242세대가 포함됩니다."}},
+    {"@type":"Question","name":"착공과 입주 시기는?","acceptedAnswer":{"@type":"Answer","text":"2026년 4월 착공계를 제출하고 2026년 7월 4일 착공식을 진행했습니다. 입주 예정은 2030년 5월이며, 사업 진행에 따라 달라질 수 있습니다."}},
+    {"@type":"Question","name":"GTX-B 마석역은 언제 개통되나요?","acceptedAnswer":{"@type":"Answer","text":"GTX-B 마석역은 2031년 개통을 목표로 추진 중이며, 확정된 사항이 아닙니다. 마석역은 경춘선(ITX-청춘 정차) 역으로 도보 5분권에 있습니다."}},
+    {"@type":"Question","name":"시공사와 시공보증은?","acceptedAnswer":{"@type":"Answer","text":"시공은 SGC이앤씨이며, 1·2단지 모두 HUG 조합주택시공보증서가 있습니다."}},
+    {"@type":"Question","name":"조합원 자격기준은?","acceptedAnswer":{"@type":"Answer","text":"계약일 기준 세대주이면서 서울·경기·인천에 6개월 이상 거주하고, 무주택 또는 전용 85㎡ 이하 1주택 세대주여야 합니다."}},
+    {"@type":"Question","name":"계약금과 분양 조건은?","acceptedAnswer":{"@type":"Answer","text":"계약금은 5%로 2천만 원대(25·27·30평형 2천만 원대, 34평형 3천만 원대)이며, 발코니 확장비 무상 조건입니다. 일반분양 대비 1억 원 이상 낮은 조건입니다(평형·계약 조건에 따라 차이가 있을 수 있습니다). 정확한 분양가와 잔여세대·동·호수 조건은 상담을 통해 안내드립니다."}},
+    {"@type":"Question","name":"조합원 모집 신고와 토지 확보 비율은?","acceptedAnswer":{"@type":"Answer","text":"마석우리지역주택조합·마석우리2지역주택조합의 조합원 모집 신고 수리일은 2026년 4월 23일이며, 주택건설대지 사용권원·소유권 확보 비율은 100%입니다."}},
+    {"@type":"Question","name":"상담과 방문 예약은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"문자 010-2793-0071(안팀장), 카카오톡 1:1 상담(https://pf.kakao.com/_mxiTkX/chat), 홈페이지 방문예약 페이지를 이용하시면 됩니다."}}
+  ]
+}
 </script>
 </head>
 <body>
@@ -1457,6 +1511,57 @@ input[type=date]{color-scheme:dark}
       <a href="location.html"><b>입지환경</b><span>GTX-B 마석역 · 생활권</span></a>
       <a href="visit.html"><b>방문예약</b><span>홍보관 관람 · 문자·전화 예약</span></a>
     </div>
+  </div>
+</section>
+
+<!-- 자주 묻는 질문 -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>자주 묻는 질문</h2>
+    <div class="hr-gold"></div>
+    <p class="lead">상담 전에 많이 묻는 질문 9가지를 정리했습니다. 궁금한 항목을 누르면 답변이 열립니다.</p>
+
+    <div class="faq">
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">마석역 더리브 센트럴은 어디에 있나요?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>경기도 남양주시 화도읍 마석우리 160번지 일원(1단지)·36-2번지 일원(2단지)에 조성되는 지역주택조합 아파트입니다. 주사무소는 경기도 남양주시 화도읍 마석중앙로 120, 4층 12호입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">규모는 몇 세대인가요?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>총 1,414세대입니다. 1단지 983세대(10개동), 2단지 431세대(7개동)이며, 2단지에 84㎡ 복층형 242세대가 포함됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">착공과 입주 시기는?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>2026년 4월 착공계를 제출하고 2026년 7월 4일 착공식을 진행했습니다. 입주 예정은 2030년 5월이며, 사업 진행에 따라 달라질 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">GTX-B 마석역은 언제 개통되나요?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>GTX-B 마석역은 2031년 개통을 목표로 추진 중이며, 확정된 사항이 아닙니다. 마석역은 경춘선(ITX-청춘 정차) 역으로 도보 5분권에 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">시공사와 시공보증은?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>시공은 SGC이앤씨이며, 1·2단지 모두 HUG 조합주택시공보증서가 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">조합원 자격기준은?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>계약일 기준 세대주이면서 서울·경기·인천에 6개월 이상 거주하고, 무주택 또는 전용 85㎡ 이하 1주택 세대주여야 합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">계약금과 분양 조건은?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>계약금은 5%로 2천만 원대(25·27·30평형 2천만 원대, 34평형 3천만 원대)이며, 발코니 확장비 무상 조건입니다. 일반분양 대비 1억 원 이상 낮은 조건입니다(평형·계약 조건에 따라 차이가 있을 수 있습니다). 정확한 분양가와 잔여세대·동·호수 조건은 상담을 통해 안내드립니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">조합원 모집 신고와 토지 확보 비율은?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>마석우리지역주택조합·마석우리2지역주택조합의 조합원 모집 신고 수리일은 2026년 4월 23일이며, 주택건설대지 사용권원·소유권 확보 비율은 100%입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-qt">상담과 방문 예약은 어떻게 하나요?</span><span class="faq-chev" aria-hidden="true">▼</span></summary>
+        <div class="faq-a"><p>문자 <a href="tel:010-2793-0071">010-2793-0071</a>(안팀장), 카카오톡 1:1 상담(<a href="https://pf.kakao.com/_mxiTkX/chat" target="_blank" rel="noopener">https://pf.kakao.com/_mxiTkX/chat</a>), <a href="visit.html">홈페이지 방문예약 페이지</a>를 이용하시면 됩니다.</p></div>
+      </details>
+    </div>
+
+    <p class="note">※ 본 안내는 2026년 12월 28일 기준이며, 사업 진행에 따라 변경될 수 있습니다. 계약 전 모집공고와 계약서로 최종 확인하세요.<br>※ 마석우리·마석우리2지역주택조합 조합원 모집 광고입니다.</p>
   </div>
 </section>
 
